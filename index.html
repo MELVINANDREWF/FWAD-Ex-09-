@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta charset="utf-8" />
+    <title>VelocePrism Interactive Design Summit</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="globals.css" />
+    <link rel="stylesheet" href="styleguide.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="main-area">
+      <div class="card">
+        <div class="badge">
+          <p class="annual-design-dev">Annual Design &amp; Dev Meetup</p>
+        </div>
+        <div class="event-title">VelocePrism Interactive Design Summit</div>
+        <p class="event-description">
+          A focused half-day gathering for designers and developers to explore modern UI systems,
+          rapid prototyping, and clean frontend architecture.
+        </p>
+        <div class="meta-grid">
+          <div class="div">
+            <div class="text-wrapper">Date</div>
+            <div class="text-wrapper-2">Saturday, May 16, 2026</div>
+          </div>
+          <div class="div">
+            <div class="text-wrapper">Time</div>
+            <p class="text-wrapper-2">10:00 AM – 2:00 PM</p>
+          </div>
+          <div class="div">
+            <div class="text-wrapper">Venue</div>
+            <div class="text-wrapper-2">Innovation Hall, Block B</div>
+          </div>
+        </div>
+        <div class="actions-row">
+          <button type="button" class="button-register-now" id="registerBtn">
+            <span class="text-wrapper-3">Register Now →</span>
+          </button>
+          <p class="text-wrapper" id="seatsNote">Free entry · Limited seats</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" id="registerModal" hidden>
+      <div
+        class="modal-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <div class="modal-header">
+          <h2 class="modal-title" id="modalTitle">Register for VelocePrism Summit</h2>
+          <button
+            type="button"
+            class="modal-close"
+            id="closeModalBtn"
+            aria-label="Close registration modal"
+          >
+            ✕
+          </button>
+        </div>
+        <form class="modal-form" id="registerForm">
+          <label class="form-field">
+            <span class="form-label">Full Name</span>
+            <input
+              type="text"
+              name="name"
+              id="regName"
+              required
+              placeholder="Alex Rivera"
+            />
+          </label>
+          <label class="form-field">
+            <span class="form-label">Email Address</span>
+            <input
+              type="email"
+              name="email"
+              id="regEmail"
+              required
+              placeholder="alex@example.com"
+            />
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="button-secondary" id="cancelModalBtn">
+              Cancel
+            </button>
+            <button type="submit" class="button-register-now">
+              <span class="text-wrapper-3">Confirm Registration</span>
+            </button>
+          </div>
+        </form>
+        <div class="modal-success" id="registerSuccess" hidden>
+          <p class="success-title">You're registered!</p>
+          <p class="success-message" id="successMessage"></p>
+          <button type="button" class="button-register-now" id="doneModalBtn">
+            <span class="text-wrapper-3">Done</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const registerBtn = document.getElementById("registerBtn");
+      const registerModal = document.getElementById("registerModal");
+      const closeModalBtn = document.getElementById("closeModalBtn");
+      const cancelModalBtn = document.getElementById("cancelModalBtn");
+      const doneModalBtn = document.getElementById("doneModalBtn");
+      const registerForm = document.getElementById("registerForm");
+      const registerSuccess = document.getElementById("registerSuccess");
+      const successMessage = document.getElementById("successMessage");
+      const seatsNote = document.getElementById("seatsNote");
+      const regName = document.getElementById("regName");
+
+      function openModal() {
+        registerModal.hidden = false;
+        regName.focus();
+      }
+
+      function closeModal() {
+        registerModal.hidden = true;
+      }
+
+      registerBtn.addEventListener("click", openModal);
+      closeModalBtn.addEventListener("click", closeModal);
+      cancelModalBtn.addEventListener("click", closeModal);
+      doneModalBtn.addEventListener("click", closeModal);
+
+      registerModal.addEventListener("click", (e) => {
+        if (e.target === registerModal) closeModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !registerModal.hidden) closeModal();
+      });
+
+      registerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = regName.value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        successMessage.textContent = `Thanks, ${name}! A confirmation has been recorded for ${email}.`;
+        registerForm.hidden = true;
+        registerSuccess.hidden = false;
+        registerBtn.querySelector(".text-wrapper-3").textContent = "Registered ✓";
+        seatsNote.textContent = "Seat reserved · See you May 16";
+      });
+    </script>
+  </body>
+</html>
